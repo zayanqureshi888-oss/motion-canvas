@@ -1,0 +1,4 @@
+Upload the ElevenLabs voiceover MP3 into this folder and name it exactly: voiceover.mp3
+
+Expected path:
+projects/farmers-secret-animation/assets/voiceover.mp3
