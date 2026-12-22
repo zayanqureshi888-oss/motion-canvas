@@ -221,8 +221,11 @@ for i, (x,y,z) in enumerate([(-12,20,12), (0,25,15), (13,22,13)]):
 scene = bpy.context.scene
 scene.frame_start = 1
 scene.frame_end = END
-scene.render.engine = "BLENDER_EEVEE_NEXT"
-scene.eevee.taa_render_samples = 16
+# Compatible with Blender 4.0 (EEVEE) and 4.2+ (EEVEE Next).
+available_engines = scene.render.bl_rna.properties["engine"].enum_items.keys()
+scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in available_engines else "BLENDER_EEVEE"
+if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
+    scene.eevee.taa_render_samples = 16
 scene.render.resolution_x = W
 scene.render.resolution_y = H
 scene.render.resolution_percentage = 100
