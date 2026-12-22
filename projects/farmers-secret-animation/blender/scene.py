@@ -235,7 +235,7 @@ scene.render.image_settings.color_mode = "RGB"
 scene.render.filepath = os.path.join(OUT, "frame_")
 scene.render.film_transparent = False
 scene.view_settings.view_transform = "Standard"
-scene.view_settings.look = "AgX - Medium High Contrast"
+scene.view_settings.look = "Medium High Contrast" if bpy.app.version < (4, 1, 0) else "AgX - Medium High Contrast"
 scene.camera.data.dof.use_dof = False
 scene.render.use_file_extension = True
 scene.frame_set(1)
