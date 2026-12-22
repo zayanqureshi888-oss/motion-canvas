@@ -131,12 +131,13 @@ tree_positions = []
 for gx in range(-10, 11):
     for gy in range(-10, 11):
         x, y = gx * 1.0, gy * 1.0
-        # A heart silhouette in the centre of the field; leave its interior empty.
+        # Plant the forest in a recognizable heart silhouette, with a small
+        # central glade so the aerial reveal has a clear focal point.
         X, Y = x / 7.8, (y - 1.0) / 7.8
         heart = (X*X + Y*Y - 1)**3 - X*X*Y**3
         inside = heart <= 0
-        # Create a ring of forest around the heart-shaped open field.
-        if not inside and (gx*gx + gy*gy) < 112:
+        central_glade = (x / 1.25)**2 + ((y - 0.4) / 1.05)**2 < 1
+        if inside and not central_glade:
             tree_positions.append((x, y))
 # Add a few distant framing trees.
 for x, y in [(-12,-5),(-11,5),(12,-4),(11,6),(-7,13),(8,13),(0,15)]:
